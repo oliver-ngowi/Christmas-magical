@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Little Christmas Magic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fredoka:wght@400;600&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="moon"></div>
+  <div class="ground"></div>
+  <canvas id="sky"></canvas>
+  <canvas id="fx"></canvas>
+
+  <!-- Creator: shown when the link has no ?to=Name -->
+  <main id="creator" class="creator hidden">
+    <h1>A Little Christmas Magic</h1>
+    <p>Type a name, get a secret link, send it.<br>Repeat for everyone you love ✨</p>
+    <input id="toInput" placeholder="Their name (e.g. Amina)" maxlength="30" autocomplete="off">
+    <input id="fromInput" placeholder="Your name (optional)" maxlength="30" autocomplete="off">
+    <button id="makeBtn">Sprinkle the magic</button>
+    <div id="result" class="result hidden">
+      <input id="linkOut" readonly>
+      <button id="copyBtn">Copy link</button>
+      <a id="previewLink" target="_blank" rel="noopener">Peek at it first ›</a>
+    </div>
+  </main>
+
+  <!-- The surprise -->
+  <main id="scene" class="hidden">
+    <button id="mute" class="mute hidden" aria-label="Mute music">🔊</button>
+
+    <div id="start" class="start">
+      <div class="start-card">
+        <div class="start-icon">✨</div>
+        <p class="start-title">Something magical<br>is waiting for you…</p>
+        <button id="startBtn">Tap to begin</button>
+        <p class="start-note">🔊 turn your sound on for the full magic</p>
+      </div>
+    </div>
+
+    <div id="intro" class="intro hidden">
+      <div>
+        <p id="introName" class="l1"></p>
+        <p class="l2">keep your eyes on the sky… ✨</p>
+      </div>
+    </div>
+
+    <div class="stage">
+      <svg id="tree" viewBox="0 0 300 420" aria-hidden="true"></svg>
+      <div id="giftWrap" class="gift-wrap">
+        <button id="gift" class="gift" aria-label="Your present">
+          <span class="bow"><i></i><i></i></span>
+          <span class="lid"></span>
+          <span class="box"></span>
+          <span class="rib"></span>
+        </button>
+        <p id="hint" class="hint"></p>
+      </div>
+    </div>
+
+    <div id="envelope" class="envelope hidden" role="button" tabindex="0" aria-label="Open your letter">
+      <div class="env-body">
+        <div class="env-back"></div>
+        <div class="paper-peek"></div>
+        <div class="env-front"></div>
+        <div class="env-flap"></div>
+        <div class="seal">❤</div>
+        <span id="envTo" class="env-to"></span>
+      </div>
+      <span class="env-tip">tap to open 💌</span>
+    </div>
+
+    <article id="letter" class="letter hidden">
+      <h2 id="greet" data-text=""></h2>
+      <p class="line" data-text="May your Christmas be warm, your heart light and your new year full of little miracles."></p>
+      <p class="finale" data-text="You made my 2026 wonderful! Thank you."></p>
+      <p id="sign" class="sign" data-text=""></p>
+      <button id="replay" class="hidden">Replay the magic ✨</button>
+    </article>
+  </main>
+
+  <script src="music.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
