@@ -23,6 +23,12 @@ To make links for many people at once, put one name per line in `names.txt`, the
 python make_links.py https://YOUR-SITE/index.html --from "Oliver"
 ```
 
+## Updating the live site
+
+After changing `style.css`, `music.js` or `script.js`, raise its `?v=` number in `index.html`
+(for example `script.js?v=2` to `script.js?v=3`), then commit and push. This makes phones load
+the new file instead of an old saved copy.
+
 ## Run it on your computer
 
 ```
