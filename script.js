@@ -386,12 +386,12 @@ function setupGift() {
   gift.onclick = async () => {
     if (opened || !gift.classList.contains("ready")) return;
     taps++;
-    if (taps < 3) Music.tap(taps);
     const c = centerOf(gift);
     burst(c.x, c.y, 10 + taps * 10, 2 + taps);
-    if (taps < 3) {
+    if (taps < 2) {          // the first tap only wiggles it; the second one opens it
+      Music.tap(taps);
       gift.classList.remove("wiggle"); reflow(gift); gift.classList.add("wiggle");
-      hint.textContent = taps === 1 ? "Ooh… it’s wrapped really tight! Tap again 💪" : "Almost… one more tap! ✨";
+      hint.textContent = "Ooh… it’s wrapped really tight! One more tap ✨";
       return;
     }
     opened = true;
